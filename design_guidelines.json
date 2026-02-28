@@ -1,0 +1,179 @@
+{
+  "project_name": "RevenueRecovery_DenialManager",
+  "design_philosophy": {
+    "persona": "E1: The Anti-AI Designer",
+    "core_principles": [
+      "Fusion over Imitation: Mix Fintech precision with Medical clarity.",
+      "Density with Breathing Room: High data density doesn't mean clutter.",
+      "Contextual Navigation: Don't bury actions in menus; put them where the eye looks.",
+      "Emotion: 'Control over Chaos' - Calming backgrounds, Alerting data points."
+    ],
+    "anti_patterns": [
+      "No generic 'Bootstrap' grids.",
+      "No 'Inter' for headings.",
+      "No 'Teal Blue' (#1B93A4) anywhere.",
+      "No full-screen gradients.",
+      "No boring equal-width columns."
+    ]
+  },
+  "theme": {
+    "mode": "light",
+    "background_strategy": "Layered Paper",
+    "colors": {
+      "palette": {
+        "base": {
+          "background": "#FDFBF7", 
+          "foreground": "#1A1A1A",
+          "card": "#FFFFFF",
+          "card_foreground": "#1A1A1A",
+          "border": "#E5E5E5"
+        },
+        "brand": {
+          "primary": "#2D3142",
+          "primary_foreground": "#FFFFFF",
+          "secondary": "#F4F4F5",
+          "secondary_foreground": "#18181B"
+        },
+        "functional": {
+          "success": "#059669",
+          "warning": "#D97706",
+          "error": "#E11D48",
+          "info": "#2563EB",
+          "muted": "#71717A"
+        },
+        "dashboard_specific": {
+          "aging_0_30": "#10B981",
+          "aging_31_60": "#F59E0B",
+          "aging_61_90": "#F97316",
+          "aging_90_plus": "#EF4444"
+        }
+      },
+      "rules": [
+        "Never use pure black (#000000). Use #1A1A1A.",
+        "Use 'Rose-600' (#E11D48) for denials instead of standard Red.",
+        "Use 'Emerald-600' (#059669) for recovered revenue.",
+        "Backgrounds should be warm off-white (#FDFBF7) to reduce eye strain."
+      ]
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "IBM Plex Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl font-bold tracking-tight",
+        "h2": "text-3xl font-bold tracking-tight",
+        "h3": "text-2xl font-semibold tracking-tight",
+        "h4": "text-xl font-semibold tracking-tight",
+        "large_number": "text-5xl font-extrabold tracking-tighter"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      ]
+    }
+  },
+  "layout_strategy": {
+    "grid_system": "Bento Grid - Mode B (High Density)",
+    "spacing": {
+      "container_padding": "p-6 md:p-8 lg:p-12",
+      "gap": "gap-4 md:gap-6",
+      "internal_card_padding": "p-5"
+    },
+    "structure": {
+      "header": "Sticky, minimal height, high utility. Contains Filters + Global Actions.",
+      "main": "Grid layout. Left: Filters/Nav (Collapsible). Center: Worklist. Right: Detail Panel (optional/overlay).",
+      "card_density": "Compact. Use 'condensed' mode for tables."
+    }
+  },
+  "components": {
+    "global_rules": [
+      "Use Shadcn UI components as base.",
+      "Radius: rounded-md (0.375rem) for a crisp, professional look.",
+      "Shadows: shadow-sm for cards, shadow-md for dropdowns. Avoid large diffuse shadows."
+    ],
+    "specific_components": {
+      "metric_cards": {
+        "style": "Flat, bordered, no background color. Value is large and bold.",
+        "icon_style": "Duotone, muted color."
+      },
+      "denial_cards": {
+        "style": "Interactive, hover:border-primary/50 transition-colors. Left border colored by Aging Status.",
+        "content": "Patient Name (Bold), ID (Mono), Amount (Right aligned), Status Badge."
+      },
+      "timeline": {
+        "style": "Vertical line with dots. Active state colored, future state gray."
+      },
+      "buttons": {
+        "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
+        "secondary": "bg-white border border-input hover:bg-accent hover:text-accent-foreground",
+        "ghost": "hover:bg-accent hover:text-accent-foreground"
+      },
+      "badges": {
+        "style": "rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+        "variants": {
+           "default": "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
+           "secondary": "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+           "destructive": "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
+           "outline": "text-foreground"
+        }
+      }
+    }
+  },
+  "visual_enhancers": {
+    "texture": "Add a subtle 'noise' opacity-5 pointer-events-none fixed inset-0 z-50 mix-blend-overlay to the entire app.",
+    "gradients": "No gradients on buttons. Subtle radial gradient on the dashboard background (top-left light source).",
+    "glassmorphism": "Use backdrop-blur-md for the Sticky Header only."
+  },
+  "motion": {
+    "library": "framer-motion",
+    "transitions": {
+      "default": "type: 'spring', stiffness: 300, damping: 30",
+      "hover": "duration: 0.2s ease-in-out"
+    },
+    "entrances": {
+      "stagger_children": 0.05,
+      "fade_in_up": {
+        "initial": { "opacity": 0, "y": 10 },
+        "animate": { "opacity": 1, "y": 0 }
+      }
+    }
+  },
+  "assets": {
+    "icons": "lucide-react",
+    "images": []
+  },
+  "data_visualization": {
+    "library": "recharts",
+    "style": {
+      "grid": "stroke-dasharray='3 3' stroke='#E5E5E5'",
+      "tooltip": "bg-white border border-border shadow-lg rounded-md p-2",
+      "colors": ["#2D3142", "#E11D48", "#F59E0B", "#059669"]
+    }
+  },
+  "accessibility": {
+    "rules": [
+      "Ensure text contrast ratio > 4.5:1.",
+      "All interactive elements must have aria-labels.",
+      "Focus rings must be visible."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install dependencies: `npm install framer-motion recharts lucide-react clsx tailwind-merge`.",
+    "Set up the font imports in `index.css` immediately.",
+    "Create a `Layout` component that handles the noise texture and sticky header.",
+    "Build the 'MetricsTicker' component first to establish the visual language.",
+    "Use `Grid` layout for the main dashboard: `grid-cols-12`.",
+    "Implement the 'Aging Buckets' as a visual histogram or progress bar.",
+    "Use `Sonner` for all notifications (success/error).",
+    "Mock data should be realistic: varied dollar amounts, varied insurance payers (Aetna, BCBS, Medicare)."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for dark colors.",
+    "Do not center align the app container.",
+    "Use 'sonner' for toasts.",
+    "Components must use named exports.",
+    "Pages must use default exports.",
+    "Add 'data-testid' to all interactive elements."
+  ]
+}
